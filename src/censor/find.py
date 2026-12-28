@@ -14,6 +14,7 @@ class Found:
 
 PESEL_CANDIDATE = re.compile(r"(?<!\d)\d{11}(?!\d)")
 NIP_CANDIDATE = re.compile(r"(?<![\d-])\d(?:-?\d){9}(?![\d-])")
+EMAIL_CANDIDATE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 def find_pesels(text: str) -> list[Found]:
     pesels: list[Found] = []
@@ -28,3 +29,9 @@ def find_nips(text: str) -> list[Found]:
         if is_valid_nip(nip.group().replace("-", "")):
             nips.append(Found("NIP", nip.start(), nip.end(), nip.group()))
     return nips
+
+def find_emails(text: str) -> list[Found]:
+    emails: list[Found] = []
+    for email in EMAIL_CANDIDATE.finditer(text):
+        emails.append(Found("EMAIL", email.start(), email.end(), email.group()))
+    return emails

@@ -1,6 +1,7 @@
-from censor.find import Found, find_nips, find_pesels
+from censor.find import Found, find_emails, find_nips, find_pesels
 
 
+#PESEL
 def test_find_single_pesel_correct() -> None:
     assert find_pesels("44051401359") == [Found(kind='PESEL', start=0, end=11, value='44051401359')]
 
@@ -19,6 +20,7 @@ def test_not_find_pesel_in_text() -> None:
 def test_longer_pesel() -> None:
     assert find_pesels("zam. 440514013590") == []
 
+#NIP
 def test_find_single_nip_correct() -> None:
     assert find_nips("1234563218") == [Found(kind='NIP', start=0, end=10, value='1234563218')]
 
@@ -36,3 +38,26 @@ def test_not_find_nip_in_text() -> None:
 
 def test_longer_nip() -> None:
     assert find_nips("nr 12345632180") == []
+
+#EMAIL
+
+def test_find_single_email_correct() -> None:
+    assert find_emails("jan@firma.pl") == [Found(kind='EMAIL', start=0, end=12, value='jan@firma.pl')]
+
+def test_find_multiple_email_correct() -> None:
+    assert find_emails("jan@firma.pl and biuro@sklep.com.pl") == [Found(kind='EMAIL', start=0, end=12, value='jan@firma.pl'), Found(kind='EMAIL', start=17, end=35, value='biuro@sklep.com.pl')]
+
+def test_find_correct_and_incorrect_email() -> None:
+    assert find_emails("jan@firma.pl and jan@firmapl") == [Found(kind='EMAIL', start=0, end=12, value='jan@firma.pl')]
+
+def test_find_email_in_text() -> None:
+    assert find_emails("Kontakt: jan@firma.pl. Stary: jan@firma, biuro@sklep.com.pl!") == [Found(kind='EMAIL', start=9, end=21, value='jan@firma.pl'), Found(kind='EMAIL', start=41, end=59, value='biuro@sklep.com.pl')]
+
+def test_not_find_email_in_text() -> None:
+    assert find_emails("Klient Jan Kowalski, PESEL 44051401359, zamówienie nr 20261119001, telefon 600123456.") == []
+
+def test_shorter_email() -> None:
+    assert find_emails("jan@firma.p") == []
+
+def test_empty_email() -> None:
+    assert find_emails("@firma.pl") == []

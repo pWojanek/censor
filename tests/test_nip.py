@@ -1,5 +1,6 @@
 from censor.nip import is_valid_nip
 
+
 def test_invalid_control_number() -> None:
     assert is_valid_nip("0000000030") is False
 
