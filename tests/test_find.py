@@ -1,0 +1,38 @@
+from censor.find import Found, find_nips, find_pesels
+
+
+def test_find_single_pesel_correct() -> None:
+    assert find_pesels("44051401359") == [Found(kind='PESEL', start=0, end=11, value='44051401359')]
+
+def test_find_multiple_pesels_correct() -> None:
+    assert find_pesels("44051401359 and 02070803628") == [Found(kind='PESEL', start=0, end=11, value='44051401359'), Found(kind='PESEL', start=16, end=27, value='02070803628')]
+
+def test_find_correct_and_incorrect_pesels() -> None:
+    assert find_pesels("44051401358 and 44051401359") == [Found(kind='PESEL', start=16, end=27, value='44051401359')]
+
+def test_find_pesel_in_text() -> None:
+    assert find_pesels("Klient Jan Kowalski, PESEL 44051401359, zamówienie nr 20261119001, telefon 600123456.") == [Found(kind='PESEL', start=27, end=38, value='44051401359')]
+
+def test_not_find_pesel_in_text() -> None:
+    assert find_pesels("Faktura dla NIP 123-456-32-18, poprzednio 1234563218.") == []
+
+def test_longer_pesel() -> None:
+    assert find_pesels("zam. 440514013590") == []
+
+def test_find_single_nip_correct() -> None:
+    assert find_nips("1234563218") == [Found(kind='NIP', start=0, end=10, value='1234563218')]
+
+def test_find_multiple_nips_correct() -> None:
+    assert find_nips("1234563218 and 0000000000") == [Found(kind='NIP', start=0, end=10, value='1234563218'), Found(kind='NIP', start=15, end=25, value='0000000000')]
+
+def test_find_correct_and_incorrect_nips() -> None:
+    assert find_nips("0000000000 and 0000000030") == [Found(kind='NIP', start=0, end=10, value='0000000000')]
+
+def test_find_nips_in_text() -> None:
+    assert find_nips("Faktura dla NIP 123-456-32-18, poprzednio 1234563218.") == [Found(kind='NIP', start=16, end=29, value='123-456-32-18'), Found(kind='NIP', start=42, end=52, value='1234563218')]
+
+def test_not_find_nip_in_text() -> None:
+    assert find_nips("Klient Jan Kowalski, PESEL 44051401359, zamówienie nr 20261119001, telefon 600123456.") == []
+
+def test_longer_nip() -> None:
+    assert find_nips("nr 12345632180") == []
