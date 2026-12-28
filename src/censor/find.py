@@ -15,6 +15,7 @@ class Found:
 PESEL_CANDIDATE = re.compile(r"(?<!\d)\d{11}(?!\d)")
 NIP_CANDIDATE = re.compile(r"(?<![\d-])\d(?:-?\d){9}(?![\d-])")
 EMAIL_CANDIDATE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PHONE_CANDIDATE = re.compile(r"(?<!\d)(?:\+48[ -]?)?\d{3}[ -]?\d{3}[ -]?\d{3}(?!\d)")
 
 def find_pesels(text: str) -> list[Found]:
     pesels: list[Found] = []
@@ -35,3 +36,9 @@ def find_emails(text: str) -> list[Found]:
     for email in EMAIL_CANDIDATE.finditer(text):
         emails.append(Found("EMAIL", email.start(), email.end(), email.group()))
     return emails
+
+def find_phones(text: str) -> list[Found]:
+    phones: list[Found] = []
+    for phone in PHONE_CANDIDATE.finditer(text):
+        phones.append(Found("PHONE", phone.start(), phone.end(), phone.group()))
+    return phones

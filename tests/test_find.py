@@ -1,4 +1,4 @@
-from censor.find import Found, find_emails, find_nips, find_pesels
+from censor.find import Found, find_emails, find_nips, find_pesels, find_phones
 
 
 #PESEL
@@ -59,5 +59,22 @@ def test_not_find_email_in_text() -> None:
 def test_shorter_email() -> None:
     assert find_emails("jan@firma.p") == []
 
-def test_empty_email() -> None:
+def test_nothing_before_at_ignored() -> None:
     assert find_emails("@firma.pl") == []
+
+#PHONE
+
+def test_find_phone_correct() -> None:
+    assert find_phones("600123456") == [Found(kind='PHONE', start=0, end=9, value='600123456')]
+
+def test_incorrect_phone() -> None:
+    assert find_phones("60012345652") == []
+
+def test_phone_with_spaces() -> None:
+    assert find_phones("600 123 456") == [Found(kind='PHONE', start=0, end=11, value='600 123 456')]
+
+def test_phone_with_pauses() -> None:
+    assert find_phones("600-123-456") == [Found(kind='PHONE', start=0, end=11, value='600-123-456')]
+
+def test_phone_with_prefix() -> None:
+    assert find_phones("+48 600 123 456") == [Found(kind='PHONE', start=0, end=15, value='+48 600 123 456')]
