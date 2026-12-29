@@ -51,3 +51,12 @@ def find_ibans(text: str) -> list[Found]:
         if is_valid_iban(iban.group().replace(" ", "")):
             ibans.append(Found("IBAN", iban.start(), iban.end(), iban.group()))
     return ibans
+
+def find_all(text: str) -> list[Found]:
+    return (
+    find_emails(text) +
+    find_pesels(text) +
+    find_ibans(text) +
+    find_nips(text) +
+    find_phones(text)
+    )
