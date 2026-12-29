@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass
 
+from censor.iban import is_valid_iban
 from censor.nip import is_valid_nip
 from censor.pesel import is_valid_pesel
 
@@ -16,6 +17,7 @@ PESEL_CANDIDATE = re.compile(r"(?<!\d)\d{11}(?!\d)")
 NIP_CANDIDATE = re.compile(r"(?<![\d-])\d(?:-?\d){9}(?![\d-])")
 EMAIL_CANDIDATE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_CANDIDATE = re.compile(r"(?<!\d)(?:\+48[ -]?)?\d{3}[ -]?\d{3}[ -]?\d{3}(?!\d)")
+IBAN_CANDIDATE = re.compile(r"(?<![A-Za-z0-9])PL\d{2}(?: ?\d{4}){6}(?!\d)")
 
 def find_pesels(text: str) -> list[Found]:
     pesels: list[Found] = []
@@ -42,3 +44,10 @@ def find_phones(text: str) -> list[Found]:
     for phone in PHONE_CANDIDATE.finditer(text):
         phones.append(Found("PHONE", phone.start(), phone.end(), phone.group()))
     return phones
+
+def find_ibans(text: str) -> list[Found]:
+    ibans: list[Found] = []
+    for iban in IBAN_CANDIDATE.finditer(text):
+        if is_valid_iban(iban.group().replace(" ", "")):
+            ibans.append(Found("IBAN", iban.start(), iban.end(), iban.group()))
+    return ibans
