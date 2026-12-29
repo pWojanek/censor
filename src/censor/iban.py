@@ -15,7 +15,7 @@ def is_valid_iban(s: str) -> bool:
     if not all(_is_ascii_upper(c) or _is_ascii_digit(c) for c in s):
         return False
 
-    digits: str = ""
+    digits = ""
     s = s[4:] + s[:4]
     for c in s:
         digits += str(int(c,36))
