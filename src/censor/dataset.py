@@ -6,6 +6,7 @@ text_3 = "klient z nipem 123-456-32-18 zgłasza że ma problem i nie może wysł
 text_4 = "proszę o kontakt telefonicznie 595233145 lub na mail: Piotr@pomoc.com." 
 text_5 = "w sprawie zamówienia 533134632 proszę zadzownić na numer 533134632."
 text_6 = "dziękuję za pomoc!"
+text_7 = "faktura na kwotę 123.456.789 zł"
 
 def label(text: str, kind: str, value: str, nth: int = 1) -> Found:
     start = -1
@@ -52,6 +53,10 @@ EXAMPLES: list[tuple[str, list[Found]]] = [
     ),
     (
         text_6,
+        []
+    ),
+    (
+        text_7,
         []
     )
 ]

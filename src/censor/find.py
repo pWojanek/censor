@@ -16,7 +16,7 @@ class Found:
 PESEL_CANDIDATE = re.compile(r"(?<!\d)\d{11}(?!\d)")
 NIP_CANDIDATE = re.compile(r"(?<![\d-])\d(?:-?\d){9}(?![\d-])")
 EMAIL_CANDIDATE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-PHONE_CANDIDATE = re.compile(r"(?<!\d)(?:\+48[ -]?)?\d{3}[ -]?\d{3}[ -]?\d{3}(?!\d)")
+PHONE_CANDIDATE = re.compile(r"(?<!\d)(?:\+48[ -]?)?\d{3}[ .-]??\d{3}[ .-]??\d{3}(?!\d)")
 IBAN_CANDIDATE = re.compile(r"(?<![A-Za-z0-9])PL\d{2}(?: ?\d{4}){6}(?!\d)")
 
 def find_pesels(text: str) -> list[Found]:

@@ -80,6 +80,9 @@ def test_phone_inside_longer_number_ignored() -> None:
 def test_phone_with_spaces() -> None:
     assert find_phones("600 123 456") == [Found(kind='PHONE', start=0, end=11, value='600 123 456')]
 
+def test_phone_with_dots() -> None:
+    assert find_phones("600.123.456") == [Found(kind='PHONE', start=0, end=11, value='600.123.456')]
+
 def test_phone_with_pauses() -> None:
     assert find_phones("600-123-456") == [Found(kind='PHONE', start=0, end=11, value='600-123-456')]
 
