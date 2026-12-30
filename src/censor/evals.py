@@ -29,14 +29,16 @@ def evaluate(gold: list[Found], pred: list[Found]) -> tuple[float, float]:
 
 
 def evaluate_dataset(examples: list[tuple[str, list[Found]]], finder: Callable[[str], list[Found]]) -> tuple[float, float]:
+    """Sumuje liczniki po tekstach i dzieli raz."""
+    
     hit_preds, n_pred, covered_golds, n_gold = 0, 0, 0, 0
     for text, gold in examples:
         pred = finder(text)
-        hp, np, c, ng = counts(gold, pred)
-        hit_preds += hp
-        n_pred += np
+        h_p, n_p, c, n_g = counts(gold, pred)
+        hit_preds += h_p
+        n_pred += n_p
         covered_golds += c
-        n_gold += ng
+        n_gold += n_g
 
     recall = covered_golds/n_gold if n_gold != 0 else 1.0
     precision = hit_preds/n_pred if n_pred != 0 else 1.0
