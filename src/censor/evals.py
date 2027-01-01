@@ -45,3 +45,34 @@ def evaluate_dataset(examples: list[tuple[str, list[Found]]], finder: Callable[[
 
     return (precision, recall)
 
+def char_counts(gold: list[Found], pred: list[Found]) -> tuple[int, int]:
+
+    total_chars = 0
+    covered_chars = 0
+
+    for g in gold:
+
+        covered: set[int] = set()
+        total_chars += g.end - g.start
+        for p in pred:
+            if g.kind == p.kind:
+                covered |= set(range(max(g.start, p.start), min(g.end, p.end)))
+        covered_chars += len(covered)                
+
+    return (covered_chars, total_chars)
+
+def char_coverage_dataset(examples: list[tuple[str, list[Found]]], finder: Callable[[str], list[Found]]) -> float:
+    """Sumuje przykryte i wszystkie znaki etykiet po tekstach i dzieli raz."""
+    total_chars, covered_chars = 0, 0
+
+    for text, gold in examples:
+
+        pred = finder(text)
+
+        c_c, t_c = char_counts(gold, pred)
+
+        total_chars += t_c
+        covered_chars += c_c
+
+    return covered_chars/total_chars if total_chars != 0 else 1.0
+
